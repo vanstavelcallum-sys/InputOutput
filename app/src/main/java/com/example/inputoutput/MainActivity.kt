@@ -26,16 +26,27 @@ class MainActivity : AppCompatActivity() {
         //hello world display
         val helloWorldDisplay = findViewById<EditText>(R.id.helloWorldDisplay)
 
+        val zuluSwitch = findViewById<android.widget.Switch>(R.id.zuluSwitch)
+
         //make the button work
         clickMeButton.setOnClickListener {
             val name = helloWorldDisplay.text.toString()
             if (name.isNotBlank()) {
-                val helloMessage = getString(R.string.hello_message, name)
-                nameDisplay.text = helloMessage
+                val greeting: String
+                if (zuluSwitch.isChecked) {
+                    greeting = "Sawubona, $name!"
+                } else if (name == "John Daddy" || name == "Johnathan Papi") {
+                    greeting = "Wassup, $name!"
+                } else {
+                    greeting = "Greetings, $name!"
+                }
+
+                nameDisplay.text = greeting
                 Toast.makeText(this@MainActivity,
-                    getString(R.string.button_clicked_toast, helloMessage), Toast.LENGTH_LONG).show()
+                    getString(R.string.button_clicked_toast, greeting), Toast.LENGTH_LONG).show()
             }
         }
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
