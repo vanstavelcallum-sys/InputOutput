@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">InputOutput</string>
+    <string name="button_text">Click Me</string>
+    <string name="name_display_default">Hello!</string>
+    <string name="name_input_hint">Enter your name</string>
+    <string name="hello_message">Hello %1$s!</string>
+    <string name="button_clicked_toast">Button clicked: %1$s</string>
+</resources>
